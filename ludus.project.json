@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "name": "SDK CI Check",
+  "provider": "cmake",
+  "source_dir": ".",
+  "preset": "linux-clang-development",
+  "target": "SDK_CI_Check",
+  "run": {
+    "cwd": ".",
+    "args": []
+  },
+  "engine": {
+    "version": "0.1.0",
+    "components": [
+      "FoundationBase"
+    ],
+    "features": []
+  },
+  "template": {
+    "id": "minimal",
+    "version": 7
+  }
+}
