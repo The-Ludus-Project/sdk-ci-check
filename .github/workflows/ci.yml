@@ -3,7 +3,7 @@ name: Ludus CI
 # branches and steps as the project grows. Rerunning setup never overwrites it;
 # `ludus project ci init --refresh` replaces it only while the line below still
 # matches the rest of the file, that is, while nobody has edited it.
-# ludus-ci-generated sha256=6c0cd43147999ae91e6a0c24d5172ce5079c78711af34609ff95ff43b3cb2b19
+# ludus-ci-generated sha256=f7a9f932c8a055488e34570e2521b3f83f719d3d5c3a2ccbe93e31cab4520911
 on:
   push:
     branches: [main]
@@ -107,6 +107,11 @@ jobs:
         with:
           path: ~/.ludus-ci/llvm-archive
           key: ludus-llvm-${{ steps.sdk-source.outputs.toolchain_sha256 }}
+      - name: Install the published SDK's system packages
+        if: steps.sdk-source.outputs.source == 'published'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libwayland-dev pkg-config
       - name: Install the pinned LLVM
         if: steps.sdk-source.outputs.source == 'published'
         env:
